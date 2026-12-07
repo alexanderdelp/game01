@@ -1,5 +1,7 @@
 # CLAUDE.md – Game01
 
+Bausteine: `telegram`
+
 ## Wünsche an das Spiel
 
 - **Casual spielbar:** Kurz rein, wieder raus soll machbar sein. Regeln / Mechaniken einfach halten.
@@ -174,6 +176,7 @@ Format: Datum – Entscheidung (Begründung).
 - 2026-10-31 – (M13) Musik und Klänge prozedural per Web Audio (keine Audiodateien/Lizenzen), abschaltbar im Menü.
 - 2026-10-31 – Testmodus `?test=1` (feste Weltzeit Mittag, keine Invasionen): Die Simulation hängt an der echten Uhrzeit, automatische Tests müssen aber reproduzierbar sein (eine echte Drohnen-Invasion ließ einen Kampftest scheitern).
 - 2026-10-31 – Telegram-Bot für Updates **und Fragen** an den Nutzer (`tools/telegram.mjs`); der Nutzer ist nur vereinzelt im Chat, Telegram bleibt der Hauptkanal (Nutzerentscheidung). Token und Chat-ID liegen außerhalb des Repos in `~/.config/game01/telegram.env` (nie committen).
+- 2026-12-08 – Telegram über den gemeinsamen Skill `telegram` (Repo `grundlagen`) statt `tools/telegram.mjs`; Bot und Zugangsdaten bleiben.
 - 2026-10-31 – (M18) Synth trägt keine Kleidung, sondern Implantate/Panzerung; Aussehen nach der Erschaffung nur beim Barbier (Splitter), Volk/Körper fest (Nutzerentscheidung).
 - 2026-10-31 – (M24) Zwei Arten Höhe: stufenloser **Hang** (immer begehbar, steil = bis −35 % Tempo) und ganzzahlige **Stufen** nur im **Gebirge** (Klippe = nicht begehbar, Felswand 32 px je Stufe, auf Pfaden Treppe). **Hügelland** als eigenes Biom (Nutzerentscheidung: Gebirge zerklüftet, Hügelland sanft). Seen in Senken des Flachlands. Weltversion 3, alte Spielstände werden nicht übernommen (Nutzerentscheidung: Tech-Demo).
 - 2026-10-31 – (M24) Sicht über Höhen (Nutzerentscheidung: alle drei Stufen): verdecktes Gelände abgedunkelt, Gegner/NPCs dort unsichtbar, Fog of War nur nach Sichtlinie; Sichtweite 20 Kacheln, von oben bis 50. Flachland nur leicht gewellt, damit die Sicht dort frei bleibt.

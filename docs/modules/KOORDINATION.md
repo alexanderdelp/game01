@@ -21,8 +21,8 @@ mit dem Koordinator (Telegram oder Chat); der Koordinator startet und steuert di
 
 ## Ablauf je Wunsch
 
-1. **Verstehen:** Bei großen optischen Umbauten oder echten Richtungsfragen den Nutzer fragen (Telegram
-   `node tools/telegram.mjs ask …`), sonst selbst entscheiden und in `CLAUDE.md` dokumentieren.
+1. **Verstehen:** Bei großen optischen Umbauten oder echten Richtungsfragen den Nutzer fragen (Telegram,
+   Skill `telegram`, `ask` im Hintergrund), sonst selbst entscheiden und in `CLAUDE.md` dokumentieren.
 2. **Planen:** `docs/milestones/Mxx-<name>.md` mit Ziel, Design, Anforderungstabelle (R1 … mit Nachweis).
    Aufteilen in Aufträge **je Modul**. Zwei Aufträge, die dieselben Dateien ändern, nie parallel.
 3. **Starten:** je Auftrag eine Session (Claude-Desktop: `start_session`, eigener Worktree, `context: "fresh"`).
@@ -56,9 +56,9 @@ Branch: modul/<name>-<thema>. Nicht auf main, nicht pushen. Ende mit Übergabe (
   starten erst nach dem Merge (vom neuen `main`).
 - **Gesamttests vor jedem Push.** CI prüft jeden PR; ausgeliefert wird über Cloudflare (siehe `CLAUDE.md`, „Auslieferung“).
 - Der Testbrowser ist gedrosselt (~10 FPS): Abläufe am Spielzustand (`window.__game`) prüfen, nicht an der Uhr.
-- Telegram bleibt der Hauptkanal zum Nutzer (`tools/telegram.mjs`, Zugangsdaten nur in
-  `~/.config/game01/telegram.env`, nie committen). Beim Start der Session den Posteingang lesen
-  (`node tools/telegram.mjs inbox`).
+- Telegram bleibt der Hauptkanal zum Nutzer (gemeinsamer Skill `telegram`, Bot @ClaudeGame01Bot,
+  Zugangsdaten nur in `~/.config/game01/telegram.env`, nie committen). Beim Start der Session den
+  Posteingang lesen (`inbox`).
 - Kleine Aufgaben (ein paar Tool-Aufrufe) macht der Koordinator selbst – eine Session lohnt sich erst für echte
   Modularbeit.
 
